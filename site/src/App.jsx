@@ -39,6 +39,8 @@ const Offering = lazyPage(() => import("./pages/Offering.jsx"));
 const Terms = lazyPage(() => import("./pages/Terms.jsx"));
 const Privacy = lazyPage(() => import("./pages/Privacy.jsx"));
 const CalendarPrivacy = lazyPage(() => import("./pages/CalendarPrivacy.jsx"));
+const GuruRinpochePractice = lazyPage(() => import("./pages/GuruRinpochePractice.jsx"));
+const Losar = lazyPage(() => import("./pages/Losar.jsx"));
 
 // Admin screens (and Firebase) load only when someone opens /admin.
 const AdminRoot = lazy(() => import("./admin/AdminRoot.jsx"));
@@ -87,6 +89,8 @@ const routes = (
       <Route path="/puja/deceased" element={<PujaCategory slug="deceased" />} />
       <Route path="/puja/butter-lamps" element={<PujaCategory slug="butter-lamps" />} />
       <Route path="/prayer-books" element={<PrayerBooks />} />
+      <Route path="/practice/guru-rinpoche" element={<GuruRinpochePractice />} />
+      <Route path="/calendar/losar" element={<Losar />} />
       <Route path="/community-support" element={<CommunitySupport />} />
       <Route path="/support" element={<Support />} />
       <Route path="/support-young-monks" element={<SupportYoungMonks />} />

@@ -171,6 +171,16 @@ export const PAGE_SEO = {
     description:
       "Read and download sacred puja prayer books of the Dudjom Tersar tradition from Dundul Raptenling Monastery for daily practice and offerings.",
   },
+  "/practice/guru-rinpoche": {
+    title: "Guru Rinpoche Seven-Line Prayer and Mantra | Dundul Raptenling",
+    description:
+      "The Seven-Line Prayer and Vajra Guru mantra of Guru Padmasambhava, in Tibetan with phonetics and meaning, and when to recite them.",
+  },
+  "/calendar/losar": {
+    title: "Losar 2027: Tibetan New Year at Dundul Raptenling Monastery",
+    description:
+      "Losar 2027, the Tibetan New Year of the Fire Sheep, falls on 7 February 2027. What Losar means, Gutor, Chötrul Düchen, and how to join the monastery's prayers.",
+  },
   "/offering": {
     title: "Make an Offering | Dundul Raptenling Monastery",
     description:
