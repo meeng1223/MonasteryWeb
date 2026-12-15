@@ -43,6 +43,8 @@ export default function Footer() {
           <ul className="space-y-4 text-white/60 text-xs tracking-wider">
             <li><Link className="hover:text-gold transition-colors" to="/about">About</Link></li>
             <li><Link className="hover:text-gold transition-colors" to="/odisha-vihara">Monastic Life</Link></li>
+            <li><Link className="hover:text-gold transition-colors" to="/practice/guru-rinpoche">Seven-Line Prayer</Link></li>
+            <li><Link className="hover:text-gold transition-colors" to="/calendar/losar">Losar 2027</Link></li>
             <li>
               <a className="hover:text-gold transition-colors" href="https://vajralotusfoundation.org" target="_blank" rel="noreferrer">
                 Nonprofit

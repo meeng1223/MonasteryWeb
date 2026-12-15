@@ -36,6 +36,8 @@
       { "source": "/puja/deceased", "destination": "/index.html" },
       { "source": "/puja/butter-lamps", "destination": "/index.html" },
       { "source": "/prayer-books", "destination": "/index.html" },
+      { "source": "/practice/guru-rinpoche", "destination": "/index.html" },
+      { "source": "/calendar/losar", "destination": "/index.html" },
       { "source": "/community-support", "destination": "/index.html" },
       { "source": "/support", "destination": "/index.html" },
       { "source": "/support-young-monks", "destination": "/index.html" },
@@ -62,7 +64,7 @@
       { "source": "/presidents/kongtul-tsephel-rinpoche", "destination": "/index.html" },
       { "source": "/presidents/lama-sonam-tashi-rinpoche", "destination": "/index.html" },
       { "source": "/news/*", "destination": "/index.html" },
-      { "regex": "^/(vi|zh-hk|hi|bo|or)(/(about|history|stupa|odisha-vihara|dudjom-rinpoche|vajra-masters|presidents|board-members|shedra|graduate-monks|puja|puja/(health-healing|long-life|removing-obstacles|deceased|butter-lamps)|prayer-books|community-support|support|support-young-monks|offering|hostel-project|expenditures|news|magazine|publications|gallery|apps|contact|terms|privacy|calendar-privacy|vajra-masters/(chagdud-tulku-rinpoche|kongtul-tsephel-rinpoche|lama-sherab-dorje-rinpoche|khenchen-tulku-shekar-rinpoche|lama-dorje-namgyal-rinpoche|lama-jamphel-sherap-rinpoche|lama-kelsang-nyima-rinpoche)|presidents/(chagdud-tulku-rinpoche|kongtul-tsephel-rinpoche|lama-sonam-tashi-rinpoche)|news/[^/]+))?$", "destination": "/index.html" },
+      { "regex": "^/(vi|zh-hk|hi|bo|or)(/(about|history|stupa|odisha-vihara|dudjom-rinpoche|vajra-masters|presidents|board-members|shedra|graduate-monks|puja|puja/(health-healing|long-life|removing-obstacles|deceased|butter-lamps)|prayer-books|practice/guru-rinpoche|calendar/losar|community-support|support|support-young-monks|offering|hostel-project|expenditures|news|magazine|publications|gallery|apps|contact|terms|privacy|calendar-privacy|vajra-masters/(chagdud-tulku-rinpoche|kongtul-tsephel-rinpoche|lama-sherab-dorje-rinpoche|khenchen-tulku-shekar-rinpoche|lama-dorje-namgyal-rinpoche|lama-jamphel-sherap-rinpoche|lama-kelsang-nyima-rinpoche)|presidents/(chagdud-tulku-rinpoche|kongtul-tsephel-rinpoche|lama-sonam-tashi-rinpoche)|news/[^/]+))?$", "destination": "/index.html" },
       { "source": "/admin", "destination": "/index.html" },
       { "source": "/admin/**", "destination": "/index.html" }
     ],
