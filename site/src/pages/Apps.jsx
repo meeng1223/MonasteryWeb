@@ -1,92 +1,125 @@
 import { Link } from "react-router-dom";
-import PageBanner from "../components/PageBanner.jsx";
+import { useJsonLd, breadcrumbList } from "../lib/jsonLd.js";
+import { useLang, t } from "../lib/i18n.jsx";
 
+const APPS = [
+  {
+    name: "Nyingmapa Calendar",
+    href: "https://nyingmapacalendar.app/",
+    image: "/images/apps/app-cal.jpg",
+    status: "Free · web and Android",
+    live: true,
+    tag: "The Tibetan lunar calendar of the Nyingma tradition",
+    text: "Tibetan lunar dates, sacred days and festivals of the Nyingma tradition, in English and Tibetan, with practice reminders, lineage events and prayers.",
+    play: "https://play.google.com/store/apps/details?id=org.vajralotusfoundation.nyingmapacalendar",
+    privacy: "/calendar-privacy",
+  },
+  {
+    name: "NamkhaZoe",
+    href: "https://namkhazoe.com/",
+    image: "/images/apps/app-zoe.jpg",
+    status: "Free",
+    live: true,
+    tag: "The Tibetan library of Dundul Raptenling",
+    text: "The monastery's free digital library: Tibetan texts, collected works, empowerment texts, audio teachings and videos, collected by Lama Sonam Tashi Rinpoche.",
+  },
+  {
+    name: "Tashi",
+    href: "https://tashiapp.web.app/",
+    image: "/images/apps/app-tashi.jpg",
+    status: "Free · try it in your browser",
+    live: true,
+    tag: "A quiet place for your daily practice",
+    text: "A mala counter, mantra chanting, prayers in Tibetan with phonetics and translation, the Tibetan calendar and guided meditation. No sign-in needed.",
+  },
+  {
+    name: "Sonam AI",
+    href: "https://sonam-ai.web.app/",
+    image: "/images/apps/app-sonam.jpg",
+    status: "Coming soon · iPhone and Android",
+    live: false,
+    tag: "A little wisdom. A helping hand.",
+    text: "A friendly AI helper for Tibetan Buddhist practice: ask about the Dharma, the Tibetan calendar and Tibet, and get gentle reminders for your practice.",
+  },
+  {
+    name: "Pekoe",
+    href: "https://pekoe-tshangla.web.app/",
+    image: "/images/apps/app-pekoe.jpg",
+    status: "Coming soon",
+    live: false,
+    tag: "Tshangla dictionary from Pemakö",
+    text: "A Tshangla dictionary from Pemakö, the sacred land of Guru Padmasambhava: over 2,300 words with Tibetan and English meanings, on any phone, even offline.",
+  },
+];
+
+const TRAIL = [{ label: "Home", to: "/" }, { label: "Buddhist Apps" }];
+
+// Same layout as vajralotusfoundation.org/apps: a plain heading, then one wide
+// card per app (picture left, text right; stacked on phones), then a support band.
 export default function Apps() {
+  const { lang } = useLang();
+  useJsonLd("breadcrumb", breadcrumbList(TRAIL, lang, (s) => t(s, lang)));
   return (
-    <div className="page-apps">
-      <style>{`
-        .page-apps {
-            background-color: #f9f9f9;
-        }
-        .page-apps .silk-texture {
-            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='1' fill='%23000000'/%3E%3C/svg%3E");
-            opacity: 0.03;
-        }
-        .page-apps .maroon-gradient {
-            background: linear-gradient(135deg, #570000 0%, #800000 100%);
-        }
-      `}</style>
-      <main>
-        <PageBanner
-          image="https://res.cloudinary.com/dvhwombxw/image/upload/f_auto,q_auto/v1782520069/monastery/coikszcpwqkoed2vjr1j.jpg"
-          eyebrow="Mobile Offerings"
-          title="Digital Sanctuary"
-          trail={[{ label: "Home", to: "/" }, { label: "Projects" }, { label: "Digital Apps" }]}
-        />
-        {/* Block C Variant: App Grid */}
-        <section className="bg-surface-container-low py-24 px-8 md:px-24 relative overflow-hidden">
-          <div className="absolute inset-0 silk-texture"></div>
-          <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24 items-stretch">
-            {/* Nyingma Calendar Card */}
-            <div className="group flex flex-col items-start space-y-8 bg-surface p-10 md:p-14 rounded-xl shadow-[0_20px_40px_rgba(87,0,0,0.06)] hover:translate-y-[-8px] transition-all duration-500">
-              <img loading="lazy" decoding="async" alt="Nyingmapa Calendar app" className="w-full rounded-xl shadow-lg" src="https://res.cloudinary.com/dvhwombxw/image/upload/f_auto,q_auto,c_limit,w_1200/v1783405636/monastery/oo6mbjxorrz02xgsu8zk.jpg" />
-              <div className="space-y-4">
-                <h2 className="font-headline text-3xl md:text-4xl text-primary font-bold">Nyingmapa Calendar</h2>
-                <p className="font-body text-lg leading-relaxed text-on-surface-variant">
-                  A comprehensive digital guide to the sacred days, lunar cycles, and festival dates of the Nyingma tradition. Features daily wisdom, ritual reminders, and astrological insights to keep your practice aligned with the celestial rhythms.
-                </p>
+    <main className="page-apps bg-cream">
+      <section className="max-w-[1100px] mx-auto px-6 pt-10 md:pt-16 pb-8 md:pb-12">
+        <nav className="flex flex-wrap items-center gap-2 font-caption text-caption text-ink-light mb-6">
+          <Link className="hover:text-maroon transition-colors" to="/">Home</Link>
+          <span className="opacity-50">/</span>
+          <span className="text-maroon font-medium">Buddhist Apps</span>
+        </nav>
+        <p className="font-label-eyebrow text-label-eyebrow uppercase tracking-[0.2em] text-gold-dark mb-3">Buddhist Apps</p>
+        <h1 className="font-page-banner text-[34px] sm:text-[44px] md:text-[54px] leading-[1.1] text-maroon max-w-[18ch] mb-4">Buddhist Apps for Daily Practice and Study</h1>
+        <p className="font-body-md text-lg md:text-xl leading-relaxed text-ink-light max-w-[62ch]">
+          Apps for Tibetan Buddhist practitioners, made with Dundul Raptenling Monastery: the Tibetan calendar, a library of teachings, a daily practice companion, a friendly AI helper and a dictionary of the Tshangla language.
+        </p>
+      </section>
+
+      <section className="max-w-[1100px] mx-auto px-6 pb-16 md:pb-24">
+        <div className="grid gap-6">
+          {APPS.map((app) => (
+            <article key={app.name} className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center gap-2 p-3 md:p-4 bg-white border border-gold/20 rounded-2xl shadow-sm">
+              <a href={app.href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true" className="block rounded-xl overflow-hidden border border-gold/20">
+                <img loading="lazy" decoding="async" alt="" width="800" height="420" className="block w-full h-auto aspect-[40/21] object-contain" src={app.image} />
+              </a>
+              <div className="flex flex-col items-start justify-center px-3 py-4 md:px-6 md:py-5">
+                <p className={`inline-block rounded-full px-3 py-[7px] mb-3.5 font-sans text-[11px] leading-none font-semibold tracking-[0.1em] uppercase ${app.live ? "bg-[#e7f1e4] text-[#2f5f2a]" : "bg-[#fbf0d9] text-[#8a5a00]"}`}>{app.status}</p>
+                <h2 className="font-section-heading text-[26px] md:text-[32px] leading-tight text-maroon">{app.name}</h2>
+                <p className="font-serif italic text-lg text-gold-dark mt-1 mb-3">{app.tag}</p>
+                <p className="font-body-md text-base leading-relaxed text-ink-light max-w-[56ch]">{app.text}</p>
+                <div className="flex flex-wrap items-center gap-3 mt-5">
+                  <a href={app.href} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 px-5 py-3 rounded-full font-button-text text-sm transition-colors ${app.live ? "bg-maroon text-white hover:bg-maroon-dark" : "border border-maroon text-maroon hover:bg-maroon hover:text-white"}`}>
+                    <span>{`Visit ${app.name}`}</span>
+                    <span className="material-symbols-outlined text-[18px]">open_in_new</span>
+                  </a>
+                  {app.play && (
+                    <a href={app.play} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-gold/50 text-ink-mid font-button-text text-sm hover:border-maroon hover:text-maroon transition-colors">
+                      <span className="material-symbols-outlined text-[18px]">play_arrow</span>
+                      Google Play
+                    </a>
+                  )}
+                </div>
+                {app.privacy && (
+                  <Link to={app.privacy} className="mt-4 font-caption text-caption text-ink-light underline hover:text-maroon transition-colors">App privacy policy</Link>
+                )}
               </div>
-              <div className="flex flex-wrap gap-4 pt-4 w-full">
-                <a href="https://apps.apple.com/us/app/nyingmapa-calendar/id6764128758" target="_blank" rel="noreferrer" className="flex-1 min-w-[200px] maroon-gradient text-on-primary py-4 px-8 rounded-full font-label font-bold text-label-md tracking-widest uppercase hover:opacity-90 transition-all flex items-center justify-center gap-2">
-                  <span className="material-symbols-outlined text-lg">apps</span>
-                  App Store
-                </a>
-                <a href="https://play.google.com/store/apps/details?id=org.vajralotusfoundation.nyingmapacalendar" target="_blank" rel="noreferrer" className="flex-1 min-w-[200px] bg-secondary-container text-on-secondary-container py-4 px-8 rounded-full font-label font-bold text-label-md tracking-widest uppercase hover:brightness-105 transition-all flex items-center justify-center gap-2">
-                  <span className="material-symbols-outlined text-lg">play_arrow</span>
-                  Google Play
-                </a>
-              </div>
-              <Link to="/calendar-privacy" className="font-label text-label-md text-on-surface-variant underline hover:text-primary transition-colors">App privacy policy</Link>
-            </div>
-            {/* NamkhaZoe Card */}
-            <div className="group flex flex-col items-start space-y-8 bg-surface p-10 md:p-14 rounded-xl shadow-[0_20px_40px_rgba(87,0,0,0.06)] hover:translate-y-[-8px] transition-all duration-500">
-              <img loading="lazy" decoding="async" alt="NamkhaZoe app" className="w-full rounded-xl shadow-lg" src="https://res.cloudinary.com/dvhwombxw/image/upload/f_auto,q_auto,c_limit,w_1200/v1783405637/monastery/yqho5m6t9ijoritokz4x.webp" />
-              <div className="space-y-4">
-                <h2 className="font-headline text-3xl md:text-4xl text-primary font-bold">NamkhaZoe</h2>
-                <p className="font-body text-lg leading-relaxed text-on-surface-variant">
-                  The digital treasury of Tibetan Buddhism. Access sacred texts, commentaries, and ritual instructions for study and practice, wherever you go. A portable library for the modern practitioner.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-4 pt-4 w-full">
-                <a href="https://namkhazoe.com/" target="_blank" rel="noreferrer" className="flex-1 min-w-[200px] maroon-gradient text-on-primary py-4 px-8 rounded-full font-label font-bold text-label-md tracking-widest uppercase hover:opacity-90 transition-all flex items-center justify-center gap-2">
-                  <span className="material-symbols-outlined text-lg">apps</span>
-                  App Store
-                </a>
-                <a href="https://namkhazoe.com/" target="_blank" rel="noreferrer" className="flex-1 min-w-[200px] bg-secondary-container text-on-secondary-container py-4 px-8 rounded-full font-label font-bold text-label-md tracking-widest uppercase hover:brightness-105 transition-all flex items-center justify-center gap-2">
-                  <span className="material-symbols-outlined text-lg">play_arrow</span>
-                  Google Play
-                </a>
-              </div>
-            </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-maroon py-14 md:py-16">
+        <div className="max-w-[1100px] mx-auto px-6 flex flex-wrap items-center justify-between gap-5">
+          <div>
+            <p className="font-label-eyebrow text-label-eyebrow uppercase tracking-[0.2em] text-gold mb-3">Keep the apps free</p>
+            <h2 className="font-section-heading text-[28px] md:text-[34px] text-white mb-2">Every app is free to use</h2>
+            <p className="font-body-md text-[#e2d0bd] max-w-[52ch]">If they help your practice, a gift supports the monastery and its young monks.</p>
           </div>
-        </section>
-        {/* Block E: Call to Action */}
-        <section className="bg-surface py-32 px-8 text-center relative overflow-hidden">
-          <div className="max-w-3xl mx-auto relative z-10">
-            <h2 className="font-display text-4xl md:text-5xl text-primary font-bold mb-8 italic tracking-tight">
-              From Ancient Wisdom to Modern Life
-            </h2>
-            <p className="font-body text-xl md:text-2xl text-on-surface-variant leading-relaxed mb-12">
-              In the spirit of the Buddha's teachings, we aspire to connect the wisdom of the ancient lineage with the tools of the modern world, making the light of the Dharma more accessible to modern generations.
-            </p>
-            <div className="flex justify-center items-center space-x-4">
-              <div className="h-[1px] w-12 bg-outline-variant"></div>
-              <span className="material-symbols-outlined text-secondary text-3xl" data-weight="fill" style={{ fontVariationSettings: "'FILL' 1" }}>spa</span>
-              <div className="h-[1px] w-12 bg-outline-variant"></div>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
+          <Link to="/support" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-gold text-maroon-dark font-button-text hover:bg-gold-light transition-colors">
+            <span className="material-symbols-outlined text-[18px]">favorite</span>
+            Make an offering
+          </Link>
+        </div>
+      </section>
+    </main>
   );
 }

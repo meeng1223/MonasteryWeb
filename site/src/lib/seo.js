@@ -101,7 +101,7 @@ export const PAGE_SEO = {
   "/apps": {
     title: "Buddhist Digital Apps | Dharma Practice Resources",
     description:
-      "Discover digital Dharma apps and online resources from Dundul Raptenling Monastery supporting Buddhist practice, prayer, study, and community access.",
+      "Free Tibetan Buddhist apps made with Dundul Raptenling Monastery: Nyingmapa Calendar, NamkhaZoe library, Tashi daily practice, Sonam AI and the Pekoe Tshangla dictionary.",
   },
   "/community-support": {
     title: "Community Support | Dundul Raptenling Monastery",
