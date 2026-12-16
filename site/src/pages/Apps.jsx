@@ -7,19 +7,16 @@ const APPS = [
     name: "Nyingmapa Calendar",
     href: "https://nyingmapacalendar.app/",
     image: "/images/apps/app-cal.jpg",
-    status: "Free · web and Android",
-    live: true,
+    status: "Free · iOS and Android",
     tag: "The Tibetan lunar calendar of the Nyingma tradition",
     text: "Tibetan lunar dates, sacred days and festivals of the Nyingma tradition, in English and Tibetan, with practice reminders, lineage events and prayers.",
-    play: "https://play.google.com/store/apps/details?id=org.vajralotusfoundation.nyingmapacalendar",
     privacy: "/calendar-privacy",
   },
   {
     name: "NamkhaZoe",
     href: "https://namkhazoe.com/",
     image: "/images/apps/app-zoe.jpg",
-    status: "Free",
-    live: true,
+    status: "Free · iOS and Android",
     tag: "The Tibetan library of Dundul Raptenling",
     text: "The monastery's free digital library: Tibetan texts, collected works, empowerment texts, audio teachings and videos, collected by Lama Sonam Tashi Rinpoche.",
   },
@@ -27,8 +24,7 @@ const APPS = [
     name: "Tashi",
     href: "https://tashiapp.web.app/",
     image: "/images/apps/app-tashi.jpg",
-    status: "Free · try it in your browser",
-    live: true,
+    status: "Free · iOS and Android",
     tag: "A quiet place for your daily practice",
     text: "A mala counter, mantra chanting, prayers in Tibetan with phonetics and translation, the Tibetan calendar and guided meditation. No sign-in needed.",
   },
@@ -36,8 +32,7 @@ const APPS = [
     name: "Sonam AI",
     href: "https://sonam-ai.web.app/",
     image: "/images/apps/app-sonam.jpg",
-    status: "Coming soon · iPhone and Android",
-    live: false,
+    status: "Free · iOS and Android",
     tag: "A little wisdom. A helping hand.",
     text: "A friendly AI helper for Tibetan Buddhist practice: ask about the Dharma, the Tibetan calendar and Tibet, and get gentle reminders for your practice.",
   },
@@ -45,8 +40,7 @@ const APPS = [
     name: "Pekoe",
     href: "https://pekoe-tshangla.web.app/",
     image: "/images/apps/app-pekoe.jpg",
-    status: "Coming soon",
-    live: false,
+    status: "Free · iOS and Android",
     tag: "Tshangla dictionary from Pemakö",
     text: "A Tshangla dictionary from Pemakö, the sacred land of Guru Padmasambhava: over 2,300 words with Tibetan and English meanings, on any phone, even offline.",
   },
@@ -82,22 +76,14 @@ export default function Apps() {
                 <img loading="lazy" decoding="async" alt="" width="800" height="420" className="block w-full h-auto aspect-[40/21] object-contain" src={app.image} />
               </a>
               <div className="flex flex-col items-start justify-center px-3 py-4 md:px-6 md:py-5">
-                <p className={`inline-block rounded-full px-3 py-[7px] mb-3.5 font-sans text-[11px] leading-none font-semibold tracking-[0.1em] uppercase ${app.live ? "bg-[#e7f1e4] text-[#2f5f2a]" : "bg-[#fbf0d9] text-[#8a5a00]"}`}>{app.status}</p>
+                <p className="inline-block rounded-full px-3 py-[7px] mb-3.5 font-sans text-[11px] leading-none font-semibold tracking-[0.1em] uppercase bg-[#e7f1e4] text-[#2f5f2a]">{app.status}</p>
                 <h2 className="font-section-heading text-[26px] md:text-[32px] leading-tight text-maroon">{app.name}</h2>
                 <p className="font-serif italic text-lg text-gold-dark mt-1 mb-3">{app.tag}</p>
                 <p className="font-body-md text-base leading-relaxed text-ink-light max-w-[56ch]">{app.text}</p>
-                <div className="flex flex-wrap items-center gap-3 mt-5">
-                  <a href={app.href} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 px-5 py-3 rounded-full font-button-text text-sm transition-colors ${app.live ? "bg-maroon text-white hover:bg-maroon-dark" : "border border-maroon text-maroon hover:bg-maroon hover:text-white"}`}>
-                    <span>{`Visit ${app.name}`}</span>
-                    <span className="material-symbols-outlined text-[18px]">open_in_new</span>
-                  </a>
-                  {app.play && (
-                    <a href={app.play} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-gold/50 text-ink-mid font-button-text text-sm hover:border-maroon hover:text-maroon transition-colors">
-                      <span className="material-symbols-outlined text-[18px]">play_arrow</span>
-                      Google Play
-                    </a>
-                  )}
-                </div>
+                <a href={app.href} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 px-5 py-3 rounded-full font-button-text text-sm transition-colors bg-maroon text-white hover:bg-maroon-dark">
+                  <span>{`Visit ${app.name}`}</span>
+                  <span className="material-symbols-outlined text-[18px]">open_in_new</span>
+                </a>
                 {app.privacy && (
                   <Link to={app.privacy} className="mt-4 font-caption text-caption text-ink-light underline hover:text-maroon transition-colors">App privacy policy</Link>
                 )}
