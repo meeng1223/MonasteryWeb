@@ -30,7 +30,7 @@ export const NAV = [
       { href: "https://zangdokpalriodisha.com", label: "Zangdok Palri ↗", external: true },
       { to: "/hostel-project", label: "Hostel & Classroom Projects" },
       { to: "/publications", label: "Publications" },
-      { to: "/apps", label: "Digital Apps" },
+      { to: "/apps", label: "Buddhist Apps" },
       { to: "/community-support", label: "Community Support" },
     ],
   },
