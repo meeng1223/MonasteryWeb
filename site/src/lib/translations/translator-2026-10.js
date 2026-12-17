@@ -168,7 +168,7 @@ export default {
   "Digital Apps":
     "གློག་ཀླད་མཉེན་ཆས།",
   "NamkhaZoe":
-    "ནམ་མཁའ་སྒྲོལ་མ།",
+    "ནམ་མཁའ་མཛོད།",
   "Contact":
     "འབྲེལ་གཏུག",
   "FULL NAME":

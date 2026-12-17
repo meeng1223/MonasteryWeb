@@ -176,7 +176,7 @@ export default {
   "Google Play": "Google Play",
   "NamkhaZoe Icon": "NamkhaZoe མཚོན་རྟགས།",
   "A luxurious digital app icon showcasing an open sacred manuscript (pecha) stylized in gold leaf on a deep saffron-colored background. The design is elegant and meditative, representing a digital treasury of ancient wisdom. The visual language uses soft ambient shadows and refined vector lines, blending monastic tradition with contemporary high-end mobile app aesthetics.": "ཟབ་པའི་གུར་གུམ་མདོག་གི་རྒྱབ་ལྗོངས་ལ་གསེར་ལོ་མས་བརྒྱན་པའི་དམ་པའི་དཔེ་ཆ་ (དཔེ་ཆ་) ཁ་ཕྱེ་བ་ཞིག་མཚོན་པའི་ཨང་རྟགས་མཉེན་ཆས་མཚོན་རྟགས་ཕུན་སུམ་ཚོགས་པ་ཞིག བཟོ་བཀོད་ནི་མཛེས་ཤིང་བསམ་གཏན་ལྡན་པ་དང་ཤེས་རབ་རྙིང་པའི་ཨང་རྟགས་གཏེར་མཛོད་མཚོན། མཐོང་སྣང་གི་སྐད་ཡིག་གིས་ས་གནས་ཀྱི་གྲིབ་ནག་འཇམ་པོ་དང་ཐིག་གཟུགས་ལེགས་སྒྲིག་བེད་སྤྱོད་བྱས་ཏེ་དགོན་སྡེའི་སྲོལ་རྒྱུན་དང་དེང་རབས་མཐོ་རིམ་ལག་ཐོགས་མཉེན་ཆས་ཀྱི་མཛེས་སྡུག་འདྲེས།",
-  "NamkhaZoe": "NamkhaZoe",
+  "NamkhaZoe": "ནམ་མཁའ་མཛོད།",
   "The digital treasury of the Dudjom Tersar lineage. Access sacred texts, commentaries, and ritual instructions for study and practice, wherever you go. A portable library for the modern practitioner.": "བདུད་འཇོམས་གཏེར་གསར་བརྒྱུད་པའི་ཨང་རྟགས་གཏེར་མཛོད། ཁྱེད་གང་དུ་ཕྱིན་ཡང་སློབ་སྦྱོང་དང་ཉམས་ལེན་ཆེད་དམ་པའི་གསུང་རབ། འགྲེལ་པ་དང་ཆོ་གའི་ཁྲིད་ཡིག་ལ་འཇུག་ཐུབ། དེང་རབས་ཉམས་ལེན་པའི་ཆེད་འཁྱེར་བདེའི་དཔེ་མཛོད།",
   "\"Dharma in your Pocket\"": "\"ཁྱེད་ཀྱི་ཁུག་མའི་ནང་གི་ཆོས།\"",
   "In the spirit of the Great Perfection, we bridge the ancient lineage with the tools of the modern age, ensuring the light of the teachings is never further than a touch away.": "རྫོགས་པ་ཆེན་པོའི་སྙིང་སྟོབས་ཀྱིས་ངེད་ཅག་གིས་བརྒྱུད་པ་རྙིང་པ་དང་དེང་རབས་ཀྱི་ལག་ཆ་མཐུད་སྦྲེལ་བྱས་ཏེ་བསྟན་པའི་འོད་ནམ་ཡང་ལག་པས་རེག་ས་ལས་རྒྱང་མི་འགྱངས་པ་འགན་ལེན་ཞུ།",
