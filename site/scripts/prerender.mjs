@@ -57,6 +57,53 @@ const CHROME_CANDIDATES = [
   "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
 ].filter(Boolean);
 
+// Firestore (the CMS) is read through the browser by many pages: every news
+// article and the home page re-load the whole news list. Without this, one
+// build costs thousands of document reads and a few builds a day use up the
+// free daily read quota (Firestore 429 "Quota exceeded" -> no news pages).
+// Each distinct CMS request (method + URL + body) is fetched once per build
+// and the same answer is handed to every page. Errors are not cached.
+const CMS_HOST = "firestore.googleapis.com";
+const cmsCache = new Map(); // key -> Promise<{ status, contentType, body }>
+const cmsStats = { network: 0, cached: 0 };
+const CORS = {
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "GET, POST, OPTIONS",
+  "access-control-allow-headers": "content-type",
+};
+
+async function openPage(browser) {
+  const page = await browser.newPage();
+  await page.setRequestInterception(true);
+  page.on("request", async (req) => {
+    if (req.isInterceptResolutionHandled()) return;
+    let host = "";
+    try { host = new URL(req.url()).host; } catch { /* data: etc. */ }
+    if (host !== CMS_HOST) return req.continue();
+    if (req.method() === "OPTIONS") return req.respond({ status: 204, headers: CORS, body: "" });
+    const key = `${req.method()} ${req.url()} ${req.postData() || ""}`;
+    let hit = cmsCache.has(key);
+    if (hit) cmsStats.cached++;
+    else {
+      cmsStats.network++;
+      cmsCache.set(key, fetch(req.url(), {
+        method: req.method(),
+        headers: { "content-type": req.headers()["content-type"] || "application/json" },
+        body: req.method() === "GET" ? undefined : req.postData(),
+      }).then(async (r) => ({ status: r.status, contentType: r.headers.get("content-type") || "application/json", body: await r.text() })));
+    }
+    try {
+      const res = await cmsCache.get(key);
+      if (res.status !== 200) cmsCache.delete(key); // retry errors (e.g. 429) next time
+      await req.respond({ status: res.status, contentType: res.contentType, headers: CORS, body: res.body });
+    } catch (e) {
+      cmsCache.delete(key);
+      await req.abort("failed").catch(() => {});
+    }
+  });
+  return page;
+}
+
 async function findChrome() {
   for (const p of CHROME_CANDIDATES) {
     try { await access(p); return p; } catch { /* keep looking */ }
@@ -138,7 +185,7 @@ async function checkHostingRoutes() {
 
 // The NotFound page, baked into dist/404.html.
 async function render404(browser) {
-  const page = await browser.newPage();
+  const page = await openPage(browser);
   try {
     await page.goto(ORIGIN + "/__prerender-404-check", { waitUntil: "networkidle2", timeout: 30000 });
     await page.waitForFunction(
@@ -165,7 +212,7 @@ function outFile(url) {
 // per page and hides "consecration page only" posts, so its links are just
 // cross-checked against the list.
 async function newsRoutes(browser) {
-  const page = await browser.newPage();
+  const page = await openPage(browser);
   try {
     await page.goto(ORIGIN + "/news", { waitUntil: "networkidle2", timeout: 30000 });
     await page.waitForSelector('a[href^="/news/"]', { timeout: 15000, polling: 100 });
@@ -267,7 +314,7 @@ async function pool(items, n, fn) {
 // Load one page in one language and capture its HTML plus what the guards need.
 async function renderPage(browser, route, code) {
   const url = localePath(code, route);
-  const page = await browser.newPage();
+  const page = await openPage(browser);
   try {
     let step = "load";
     try {
@@ -531,6 +578,7 @@ async function main() {
       await writeFile(file, html, "utf8");
     }
     console.log(`[prerender] wrote ${out.size} pages to dist/`);
+    console.log(`[prerender] CMS: ${cmsStats.network} Firestore requests sent, ${cmsStats.cached} answered from the build cache`);
     await writeNewsRedirects(news.posts, en, out);
     await render404(browser);
 
