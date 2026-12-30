@@ -17,21 +17,35 @@ service cloud.firestore {
       allow create, update, delete: if isAdmin();
     }
 
-    // Tin nhắn liên hệ: ai cũng GỬI được (có kiểm tra chống spam), chỉ admin ĐỌC/xoá.
+    // Website forms are saved by our own server (zangdok-palri-2028 /api, _monastery-cms.js), which
+    // checks and limits them first. It proves itself with a private key; only the key's SHA-256
+    // is kept here. Visitors' browsers can no longer write to these collections directly.
+    function fromOurServer() {
+      return request.resource.data.key is string &&
+             hashing.sha256(request.resource.data.key).toHexString().lower() ==
+               "2dd4c92db953085b51620089710c74be2302475e97fda7973acd544536e54d11";
+    }
+
+    // Contact messages and puja requests: created by our server, read and managed by admins.
     match /messages/{docId} {
-      allow create: if request.resource.data.size() <= 10
+      allow create: if isAdmin() ||
+                       (fromOurServer()
+                    && request.resource.data.keys().hasOnly(
+                         ["name", "email", "subject", "message", "source", "language", "type", "key", "createdAt", "updatedAt"])
                     && request.resource.data.email is string
                     && request.resource.data.email.size() <= 320
                     && request.resource.data.message is string
-                    && request.resource.data.message.size() <= 5000;
+                    && request.resource.data.message.size() <= 5000);
       allow read, update, delete: if isAdmin();
     }
 
-    // Đăng ký nhận bản tin: ai cũng GỬI được (có kiểm tra), chỉ admin ĐỌC/xoá.
+    // Newsletter sign-ups: same.
     match /subscribers/{docId} {
-      allow create: if request.resource.data.size() <= 6
+      allow create: if isAdmin() ||
+                       (fromOurServer()
+                    && request.resource.data.keys().hasOnly(["email", "key", "createdAt", "updatedAt"])
                     && request.resource.data.email is string
-                    && request.resource.data.email.size() <= 320;
+                    && request.resource.data.email.size() <= 320);
       allow read, update, delete: if isAdmin();
     }
   }

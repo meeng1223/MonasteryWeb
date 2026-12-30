@@ -1,16 +1,15 @@
 import { useState } from "react";
-import { createItem } from "./publicContent.js";
-import { addToMailerLite } from "./mailerlite.js";
+import { submitForm } from "./mailerlite.js";
 import { trackEvent } from "./analytics.js";
 import { useBotGuard } from "./botGuard.jsx";
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
-// Shared newsletter subscribe logic — saves to Firestore "subscribers", adds the
-// email to MailerLite and notifies via Web3Forms (same service as the contact form).
+// Shared newsletter subscribe logic — saves to the CMS "subscribers" and MailerLite
+// through our server, and notifies via Web3Forms (same service as the contact form).
 export function useNewsletter() {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState("idle"); // idle | sending | sent
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const guard = useBotGuard();
 
   const subscribe = async (e) => {
@@ -26,17 +25,15 @@ export function useNewsletter() {
       return;
     }
 
-    // 1) Lưu vào Firestore để xem trong admin — best effort
-    try {
-      await createItem("subscribers", { email });
-    } catch (err) {
-      console.warn("save subscriber:", err?.message);
+    // 1) Our server saves it to the CMS and adds it to the MailerLite "Monastery Newsletter" group
+    const result = await submitForm({ email, source: "newsletter" });
+    if (result !== "sent") {
+      setStatus("error");
+      setTimeout(() => setStatus("idle"), 4000);
+      return;
     }
 
-    // 2) Add to the MailerLite "Monastery Newsletter" group
-    await addToMailerLite({ email, source: "newsletter" });
-
-    // 3) Thông báo qua Web3Forms (nếu đã cấu hình key)
+    // 2) E-mail notice via Web3Forms (if its key is set)
     try {
       if (WEB3FORMS_KEY) {
         await fetch("https://api.web3forms.com/submit", {

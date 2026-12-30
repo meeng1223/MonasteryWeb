@@ -4,8 +4,7 @@ import { Link } from "react-router-dom";
 import PageBanner from "../components/PageBanner.jsx";
 import { PujaCard, fmt, usd } from "../components/PujaItemCard.jsx";
 import { PUJA_LIST, PUJA_CATEGORIES, PUJA_PAGES, pujaCategoryId } from "../data/pujaList.js";
-import { createItem } from "../lib/publicContent.js";
-import { addToMailerLite } from "../lib/mailerlite.js";
+import { submitForm } from "../lib/mailerlite.js";
 import { useBotGuard } from "../lib/botGuard.jsx";
 import { useLang } from "../lib/i18n.jsx";
 import { useJsonLd } from "../lib/jsonLd.js";
@@ -66,18 +65,21 @@ export default function PujaList() {
       subject: "Puja Request: " + (pf.puja || "—"),
       message: `Puja: ${pf.puja}\nDedication: ${pf.dedication}\nIntention: ${pf.intention}`,
     };
-    try { await createItem("messages", { ...payload, type: "puja_request", source: "Monastery website" }); } catch (err) { console.warn(err?.message); }
-    // Add the requester to MailerLite ("Website: Puja requests", + newsletter if ticked)
-    await addToMailerLite({ email: pf.email, name: pf.name, source: "puja", newsletter, puja: pf.puja });
+    // Our server saves it to the CMS inbox and adds the requester to MailerLite
+    const result = await submitForm({ ...payload, source: "puja", newsletter, puja: pf.puja });
+    if (result === "refused") return setPStatus("error");
+    let emailed = false; // e-mail notice via Web3Forms; also the backup when our server is down
     try {
       if (WEB3FORMS_KEY) {
-        await fetch("https://api.web3forms.com/submit", {
+        const r = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({ access_key: WEB3FORMS_KEY, from_name: pf.name || "Website", ...payload }),
         });
+        emailed = r.ok;
       }
     } catch (err) { console.warn(err?.message); }
+    if (result !== "sent" && !emailed) return setPStatus("error");
     trackEvent("generate_lead", { form_name: "puja_request", puja: pf.puja, newsletter_opt_in: newsletter });
     setPStatus("sent");
     setPf({ puja: "", name: "", email: "", dedication: "", intention: "" });
@@ -298,6 +300,9 @@ export default function PujaList() {
                   <input type="checkbox" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)} className="mt-0.5 accent-maroon" />
                   <span>Send me news and updates from the monastery</span>
                 </label>
+                {pStatus === "error" && (
+                  <p role="alert" className="text-[14px] text-maroon">Your message could not be sent. Please email contact@dundulraptenling.org.</p>
+                )}
                 <button type="submit" disabled={pStatus === "sending"} className="w-full py-4 bg-maroon text-gold-light font-medium tracking-[0.15em] uppercase text-[13px] rounded-[4px] shadow-md hover:bg-maroon-dark transition-all">
                   {pStatus === "sending" ? "Sending…" : "Submit Request"}
                 </button>
