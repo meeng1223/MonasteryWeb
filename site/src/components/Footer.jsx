@@ -96,7 +96,7 @@ export default function Footer() {
                 disabled={status !== "idle"}
                 className="bg-gold text-maroon-dark px-4 py-2.5 rounded-r-sm text-[10px] font-semibold tracking-widest uppercase hover:bg-gold-light transition-colors shrink-0 disabled:opacity-60"
               >
-                {status === "sent" ? "✓" : status === "sending" ? "..." : "Join"}
+                {status === "sent" ? "✓" : status === "sending" ? "..." : status === "error" ? "Try again" : "Join"}
               </button>
             </div>
           </form>

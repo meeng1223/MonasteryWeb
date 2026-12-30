@@ -1,14 +1,13 @@
 import { useState } from "react";
 import { trackEvent } from "../lib/analytics.js";
-import { createItem } from "../lib/publicContent.js";
-import { addToMailerLite } from "../lib/mailerlite.js";
+import { submitForm } from "../lib/mailerlite.js";
 import PageBanner from "../components/PageBanner.jsx";
 import { useBotGuard } from "../lib/botGuard.jsx";
 
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
 export default function Contact() {
-  const [status, setStatus] = useState("idle"); // idle | sending | sent
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
   const [newsletter, setNewsletter] = useState(false);
@@ -26,20 +25,17 @@ export default function Contact() {
       return;
     }
 
-    // 1) Lưu vào admin inbox (Firestore) — best effort
-    try {
-      await createItem("messages", { ...form, source: "Monastery website" });
-    } catch (err) {
-      console.warn("save message:", err?.message);
-    }
+    // 1) Our server saves it to the CMS inbox and adds the sender to MailerLite
+    const result = await submitForm({
+      email: form.email, name: form.name, subject: form.subject, message: form.message, source: "contact", newsletter,
+    });
+    if (result === "refused") return setStatus("error");
 
-    // 2) Add the sender to MailerLite ("Website: Contact form", + newsletter if ticked)
-    await addToMailerLite({ email: form.email, name: form.name, source: "contact", newsletter });
-
-    // 3) Gửi email qua Web3Forms (nếu đã cấu hình key)
+    let emailed = false;
+    // 2) E-mail notice via Web3Forms (if its key is set). Also the backup when our server is down.
     try {
       if (WEB3FORMS_KEY) {
-        await fetch("https://api.web3forms.com/submit", {
+        const r = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
@@ -51,10 +47,12 @@ export default function Contact() {
             message: form.message,
           }),
         });
+        emailed = r.ok;
       }
     } catch (err) {
       console.warn("web3forms:", err?.message);
     }
+    if (result !== "sent" && !emailed) return setStatus("error");
 
     trackEvent("generate_lead", { form_name: "contact", newsletter_opt_in: newsletter });
     setStatus("sent");
@@ -145,12 +143,15 @@ export default function Contact() {
                   <input type="checkbox" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)} className="mt-0.5 accent-maroon" />
                   <span>Send me news and updates from the monastery</span>
                 </label>
+                {status === "error" && (
+                  <p role="alert" className="text-[14px] text-maroon">Your message could not be sent. Please email contact@dundulraptenling.org.</p>
+                )}
                 <button
                   className={`${sent ? "bg-green-600 text-white" : "bg-gold text-ink"} px-10 py-4 rounded-lg font-button-text text-button-text font-semibold hover:bg-gold-dark transition-all duration-300 shadow-lg inline-flex items-center gap-3 active:scale-95 group`}
                   type="submit"
-                  disabled={status !== "idle"}
+                  disabled={status === "sending" || sent}
                 >
-                  {status === "idle" && (
+                  {(status === "idle" || status === "error") && (
                     <>
                       Send Message
                       <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">send</span>

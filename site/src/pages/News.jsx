@@ -219,7 +219,7 @@ export default function News() {
               disabled={status !== "idle"}
               className="bg-maroon text-gold-light font-button-text uppercase tracking-widest px-xl py-3 rounded-lg hover:bg-maroon-dark transition-colors whitespace-nowrap shadow-md disabled:opacity-60"
             >
-              {status === "sent" ? "Subscribed ✓" : status === "sending" ? "Sending..." : "Subscribe"}
+              {status === "sent" ? "Subscribed ✓" : status === "sending" ? "Sending..." : status === "error" ? "Try again" : "Subscribe"}
             </button>
           </form>
           <p className="font-caption text-ink-light mt-base opacity-70">Respecting your privacy. Unsubscribe at any time.</p>
