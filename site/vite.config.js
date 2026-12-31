@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 // them and they change far less often than the site code, so browsers keep them
 // cached across deploys. Firebase is only imported by /admin (and on public form
 // submit), so Rollup already keeps it out of the public pages.
-const VENDOR = /[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|@remix-run[\\/]router)[\\/]/
+const VENDOR = /[\\/]node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|cookie|set-cookie-parser)[\\/]/
 
 export default defineConfig({
   plugins: [react()],
