@@ -66,7 +66,7 @@ if (redirect) {
     .then(() => {
       ReactDOM.createRoot(document.getElementById("root")).render(
         <React.StrictMode>
-          <BrowserRouter basename={prefix ? "/" + prefix : "/"} future={{ v7_startTransition: true }}>
+          <BrowserRouter basename={prefix ? "/" + prefix : "/"}>
             <LanguageProvider lang={lang}>
               <App />
             </LanguageProvider>

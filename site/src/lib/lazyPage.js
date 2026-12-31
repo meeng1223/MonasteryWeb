@@ -6,7 +6,7 @@
 // that is already loaded renders directly (no Suspense fallback replacing the
 // prerendered HTML, no layout shift). Pages reached later by in-app navigation
 // render through React.lazy; the router wraps navigations in startTransition
-// (main.jsx), so the previous page stays on screen until the next one is ready.
+// (its default), so the previous page stays on screen until the next one is ready.
 import { createElement, lazy, useState } from "react";
 
 const RELOAD_KEY = "chunkReloadAt";
